@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophie Bathsheba Thatcher - Digital Art</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050508;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Fundo com efeito de Vinheta Noir */
+        .art-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, rgba(26,11,36,0.4) 0%, rgba(5,5,8,1) 85%);
+            perspective: 1000px;
+        }
+
+        /* Linhas de varredura (Scanlines) no estilo Cyberpunk/Analógico */
+        .art-container::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 10;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* Canvas de Partículas */
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Tipografia e Efeitos Glitch */
+        .text-wrapper {
+            text-align: center;
+            z-index: 5;
+            transform: translateZ(50px);
+        }
+
+        h1.main-name {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #fff;
+            text-shadow: 
+                0 0 10px rgba(255, 255, 255, 0.3),
+                -2px -2px 0 #ff0055, 
+                2px 2px 0 #00ffcc;
+            animation: glitch 4s infinite;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 12px;
+            color: #8f8f9d;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            opacity: 0.8;
+        }
+
+        /* O Codinome "The Tasty" em Neon Vermelho Intenso */
+        .badge-tasty {
+            display: inline-block;
+            font-size: 2rem;
+            font-weight: bold;
+            font-style: italic;
+            color: #ff003c;
+            border: 2px solid #ff003c;
+            padding: 10px 30px;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            box-shadow: 
+                0 0 15px rgba(255, 0, 60, 0.4),
+                inset 0 0 15px rgba(255, 0, 60, 0.3);
+            text-shadow: 0 0 8px #ff003c;
+            transform: rotate(-3deg);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .badge-tasty:hover {
+            transform: rotate(0deg) scale(1.1);
+            color: #fff;
+            background-color: #ff003c;
+            box-shadow: 0 0 30px #ff003c;
+            text-shadow: none;
+        }
+
+        /* Animações */
+        @keyframes glitch {
+            0% {
+                text-shadow: -2px -2px 0 #ff0055, 2px 2px 0 #00ffcc;
+            }
+            25% {
+                text-shadow: -2px -2px 0 #ff0055, 2px 2px 0 #00ffcc;
+            }
+            26% {
+                text-shadow: 3px 1px 0 #ff0055, -3px -1px 0 #00ffcc;
+            }
+            27% {
+                text-shadow: -1px 3px 0 #ff0055, 1px -3px 0 #00ffcc;
+            }
+            28% {
+                text-shadow: -2px -2px 0 #ff0055, 2px 2px 0 #00ffcc;
+            }
+            100% {
+                text-shadow: -2px -2px 0 #ff0055, 2px 2px 0 #00ffcc;
+            }
+        }
+
+        /* Responsividade Básica */
+        @media(max-width: 768px) {
+            h1.main-name { font-size: 2rem; letter-spacing: 2px; }
+            .subtitle { font-size: 0.8rem; letter-spacing: 6px; }
+            .badge-tasty { font-size: 1.4rem; padding: 8px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="art-container">
+        <!-- Partículas interativas no background -->
+        <canvas id="particleCanvas"></canvas>
+
+        <div class="text-wrapper">
+            <h1 class="main-name">Sophie Bathsheba<br>Thatcher</h1>
+            <div class="subtitle">Alternative Icon</div>
+            <div class="badge-tasty" id="tastyButton">The Tasty</div>
+        </div>
+    </div>
+
+    <script>
+        // Sistema de Partículas Ambiente (Estilo poeira/cinzas flutuantes noir)
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let particles = [];
+        const numberOfParticles = 60;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * -0.6 - 0.1; // Sobem lentamente
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = `rgba(255, 0, 85, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            for (let i = 0; i < numberOfParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        init();
+        animate();
+
+        // Interação sutil ao clicar no "The Tasty"
+        const tasty = document.getElementById('tastyButton');
+        tasty.addEventListener('click', () => {
+            // Cria uma explosão temporária de partículas vermelhas
+            for(let i=0; i<15; i++) {
+                let p = new Particle();
+                p.x = canvas.width / 2 + (Math.random() * 200 - 100);
+                p.y = canvas.height / 2 + 100;
+                p.speedY = Math.random() * -3 - 1;
+                p.size = Math.random() * 4 + 1;
+                particles.push(p);
+                setTimeout(() => particles.shift(), 3000);
+            }
+        });
+    </script>
+</body>
+</html>
