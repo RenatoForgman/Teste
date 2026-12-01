@@ -1,326 +1,168 @@
-```html
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ensaio sobre sistema financeiro, neoliberalismo assimétrico, Calais e a ascensão da extrema direita na França contemporânea.">
   <title>A Lógica de Calais é Toda a França — Ensaio de Economia Política</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Newsreader / Playfair Display for Editorial Serif & Inter for Clean Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Newsreader"', 'Georgia', 'serif'],
-            sans: ['"Inter"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            paper: {
-              light: '#F9F8F4',
-              card: '#FFFFFF',
-              border: '#E5E2D9',
-              dark: '#0E131F',
-              darkCard: '#151C2C',
-              darkBorder: '#242F47',
-            },
-            french: {
-              navy: '#132440',
-              blue: '#1E3A6E',
-              crimson: '#9E1B24',
-              crimsonLight: '#C92A35',
-              slate: '#475569',
-            }
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    /* Subtle editorial paper grain and typography refinements */
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f3;
+      --surface: #fff;
+      --ink: #202735;
+      --muted: #647084;
+      --navy: #132440;
+      --red: #9e1b24;
+      --line: #e4e1d8;
+      --shadow: 0 12px 35px rgba(19, 36, 64, .07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-feature-settings: "kern" 1, "liga" 1;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 17px/1.8 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
-    .editorial-dropcap::first-letter {
-      float: left;
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 3.75rem;
-      line-height: 0.82;
-      padding-top: 4px;
-      padding-right: 12px;
-      padding-bottom: 2px;
-      font-weight: 600;
-      color: #9E1B24;
+    header {
+      padding: 3.5rem 1.25rem 2.5rem;
+      color: white;
+      background: linear-gradient(125deg, #132440 0%, #1e3a6e 68%, #6f202b 100%);
     }
-
-    .dark .editorial-dropcap::first-letter {
-      color: #E04F59;
+    .masthead, main, footer { width: min(100% - 2rem, 1020px); margin-inline: auto; }
+    .kicker { margin: 0 0 .75rem; color: #f3c9c9; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.22; }
+    h1 { max-width: 900px; margin: 0; font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -.035em; }
+    .subtitle { margin: 1rem 0 0; color: #dce4ef; font-size: 1rem; }
+    .tricolor { display: flex; width: 110px; height: 4px; margin-top: 1.8rem; overflow: hidden; border-radius: 9px; }
+    .tricolor span { flex: 1; }
+    .tricolor span:nth-child(1) { background: #193969; }
+    .tricolor span:nth-child(2) { background: #fff; }
+    .tricolor span:nth-child(3) { background: #c92a35; }
+    main { padding-block: 2rem 4rem; }
+    .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; align-items: start; }
+    nav { position: sticky; top: 1.5rem; padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+    nav strong { display: block; margin-bottom: .65rem; color: var(--navy); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    nav a { display: block; padding: .35rem 0; color: var(--muted); font-size: .88rem; line-height: 1.45; text-decoration: none; }
+    nav a:hover, nav a:focus { color: var(--red); text-decoration: underline; }
+    article { min-width: 0; }
+    section, .references { margin-bottom: 1.25rem; padding: clamp(1.25rem, 3vw, 2.2rem); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); scroll-margin-top: 1rem; }
+    h2 { margin: 0 0 1rem; color: var(--navy); font-size: clamp(1.5rem, 3vw, 2rem); }
+    h3 { margin: 0 0 .8rem; color: var(--navy); font-size: 1.35rem; }
+    p { margin: 0 0 1rem; }
+    p:last-child { margin-bottom: 0; }
+    .abstract { border-top: 3px solid var(--red); }
+    .abstract p:first-of-type::first-letter { float: left; padding: .08em .12em 0 0; color: var(--red); font: 600 3.5rem/.8 Georgia, serif; }
+    .section-label { margin-bottom: .35rem; color: var(--red); font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .keywords { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .keywords span { padding: .35rem .7rem; border: 1px solid #ead3d3; border-radius: 999px; background: #fcf4f3; color: #76232a; font-size: .85rem; }
+    .references ul { margin: 0; padding-left: 1.25rem; }
+    .references li { margin: .55rem 0; }
+    footer { padding: 0 0 2rem; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 760px) {
+      body { font-size: 16px; }
+      header { padding-block: 2.5rem 2rem; }
+      .layout { grid-template-columns: 1fr; gap: 1rem; }
+      nav { position: static; display: flex; flex-wrap: wrap; gap: .25rem .9rem; align-items: center; }
+      nav strong { width: 100%; }
+      nav a { display: inline-block; }
     }
-
-    /* Keyword highlight styling */
-    mark.kw-highlight {
-      background-color: rgba(158, 27, 36, 0.14);
-      color: inherit;
-      border-bottom: 2px solid #9E1B24;
-      padding: 0 3px;
-      border-radius: 3px;
-      transition: all 0.2s ease;
-    }
-
-    .dark mark.kw-highlight {
-      background-color: rgba(224, 79, 89, 0.22);
-      border-bottom-color: #E04F59;
-    }
-
-    /* Print optimization for clean academic study sheet */
     @media print {
-      .no-print {
-        display: none !important;
-      }
-      body {
-        background: #FFFFFF !important;
-        color: #111827 !important;
-      }
-      .print-full {
-        max-width: 100% !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      article {
-        box-shadow: none !important;
-        border: none !important;
-      }
+      body { background: white; color: #111; font-size: 11pt; }
+      header { padding: 1rem 0; color: #111; background: white; border-bottom: 2px solid var(--navy); }
+      header .kicker, .subtitle { color: #444; }
+      h1 { color: var(--navy); font-size: 25pt; }
+      .layout { display: block; }
+      nav, footer { display: none; }
+      section, .references { break-inside: avoid; margin-bottom: .5rem; padding: 1rem 0; border: 0; box-shadow: none; }
     }
   </style>
 </head>
-<body class="bg-paper-light text-slate-900 dark:bg-paper-dark dark:text-slate-100 font-sans transition-colors duration-300 selection:bg-french-crimson selection:text-white">
-
-  <!-- Reading Progress Bar -->
-  <div class="fixed top-0 left-0 w-full h-1 bg-slate-200/70 dark:bg-slate-800 z-50 no-print">
-    <div id="reading-progress" class="h-full bg-gradient-to-r from-french-navy via-french-blue to-french-crimson transition-all duration-150" style="width: 0%;"></div>
-  </div>
-
-  <!-- Editorial Top Masthead & Utility Controls -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-paper-light/90 dark:bg-paper-dark/90 border-b border-paper-border dark:border-paper-darkBorder no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Publication Identity -->
-      <div class="flex items-center gap-3 min-w-0">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-french-navy text-white font-serif font-bold text-sm tracking-tight shrink-0 shadow-sm">
-          RF
-        </span>
-        <div class="truncate">
-          <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-french-crimson dark:text-red-400">
-            Caderno de Economia Política
-          </p>
-          <p class="text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">
-            Dossiê França Contemporânea • Estado, Finanças & Fronteira
-          </p>
-        </div>
-      </div>
-
-      <!-- Reader Toolbar -->
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <!-- Font Size Controls -->
-        <div class="inline-flex items-center rounded-lg border border-paper-border dark:border-paper-darkBorder bg-white/70 dark:bg-paper-darkCard p-0.5" title="Ajustar tamanho da tipografia">
-          <button id="font-dec" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Diminuir fonte">
-            A−
-          </button>
-          <span class="w-px h-4 bg-paper-border dark:bg-paper-darkBorder"></span>
-          <button id="font-inc" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-md hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 transition" aria-label="Aumentar fonte">
-            A+
-          </button>
-        </div>
-
-        <!-- Theme Toggle -->
-        <button id="theme-toggle" type="button" class="p-2 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-white/70 dark:bg-paper-darkCard hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition" title="Alternar modo claro/escuro" aria-label="Alternar tema">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5"></circle>
-            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <!-- Copy Essay Button -->
-        <button id="copy-essay-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-paper-border dark:border-paper-darkBorder bg-white/70 dark:bg-paper-darkCard hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-medium text-slate-800 dark:text-slate-200 transition" title="Copiar texto integral formatado">
-          <svg class="w-3.5 h-3.5 text-french-navy dark:text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <span class="hidden md:inline">Copiar Texto</span>
-        </button>
-
-        <!-- Print / Export PDF Button -->
-        <button onclick="window.print()" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-french-navy hover:bg-french-blue text-white text-xs font-medium shadow-sm transition" title="Imprimir ou salvar em PDF para estudo">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <polyline points="6 9 6 2 18 2 18 9"></polyline>
-            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-            <rect x="6" y="14" width="12" height="8"></rect>
-          </svg>
-          <span class="hidden sm:inline">Imprimir / PDF</span>
-        </button>
-      </div>
+<body>
+  <header>
+    <div class="masthead">
+      <p class="kicker">Caderno de Economia Política · França contemporânea</p>
+      <h1>A Lógica de Calais é Toda a França: Sistema Financeiro, Neoliberalismo Assimétrico e a Ascensão da Extrema Direita</h1>
+      <p class="subtitle">Ensaio de economia política e sociologia do Estado</p>
+      <div class="tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
     </div>
-
-    <!-- Mobile Horizontal Index Bar -->
-    <nav aria-label="Navegação rápida dos eixos" class="lg:hidden border-t border-paper-border/70 dark:border-paper-darkBorder/70 bg-paper-light/95 dark:bg-paper-dark/95 overflow-x-auto">
-      <div class="flex items-center gap-2 px-4 py-2 text-xs whitespace-nowrap">
-        <a href="#introducao" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium bg-french-navy text-white">Introdução</a>
-        <a href="#diagrama-interativo" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">Engrenagem</a>
-        <a href="#eixo-1" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">1. Anti-Hayek</a>
-        <a href="#eixo-2" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">2. Assimetria</a>
-        <a href="#eixo-3" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">3. Calais</a>
-        <a href="#eixo-4" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">4. Transbordamento</a>
-        <a href="#eixo-5" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">5. Extrema Direita</a>
-        <a href="#ancoragem-teorica" class="mobile-nav-pill px-2.5 py-1 rounded-full font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800">Bibliografia</a>
-      </div>
-    </nav>
   </header>
 
-  <!-- Toast Notification Banner (No alert() used) -->
-  <div id="toast-message" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-french-navy text-white px-4 py-3 rounded-xl shadow-xl border border-white/10 flex items-center gap-2.5 text-sm font-medium">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-text">Texto copiado para a área de transferência.</span>
-  </div>
+  <main>
+    <div class="layout">
+      <nav aria-label="Sumário do ensaio">
+        <strong>Sumário</strong>
+        <a href="#resumo">Resumo analítico</a>
+        <a href="#eixo-1">1. Estado anti-Hayek</a>
+        <a href="#eixo-2">2. Assimetria neoliberal</a>
+        <a href="#eixo-3">3. Calais como laboratório</a>
+        <a href="#eixo-4">4. Transbordamento repressivo</a>
+        <a href="#eixo-5">5. Extrema direita</a>
+        <a href="#palavras-chave">Palavras-chave</a>
+        <a href="#bibliografia">Ancoragem teórica</a>
+      </nav>
 
-  <!-- Main Editorial Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 print-full">
-    
-    <!-- Hero Header Block -->
-    <section class="max-w-4xl mx-auto mb-10 sm:mb-14 border-b-2 border-french-navy dark:border-slate-700 pb-8 sm:pb-10">
-      <div class="flex flex-wrap items-center gap-3 mb-4">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-french-crimson/10 text-french-crimson dark:bg-red-500/15 dark:text-red-300 border border-french-crimson/20">
-          <span class="w-1.5 h-1.5 rounded-full bg-french-crimson dark:bg-red-400"></span>
-          Resumo Analítico Expandido
-        </span>
-        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-          Análise Estrutural • Economia Política & Sociologia do Estado
-        </span>
-      </div>
-
-      <h1 class="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] font-bold leading-[1.14] tracking-tight text-french-navy dark:text-white mb-5">
-        A Lógica de Calais é Toda a França: Sistema Financeiro, Neoliberalismo Assimétrico e a Ascensão da Extrema Direita
-      </h1>
-
-      <!-- Tricolor thin editorial rule -->
-      <div class="flex items-center gap-1.5 w-32 h-1 rounded-full overflow-hidden mt-6">
-        <div class="h-full w-1/3 bg-french-navy dark:bg-blue-500"></div>
-        <div class="h-full w-1/3 bg-slate-300 dark:bg-slate-500"></div>
-        <div class="h-full w-1/3 bg-french-crimson"></div>
-      </div>
-    </section>
-
-    <!-- Two-Column Desktop Grid: Sticky TOC Sidebar + Essay Body -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
-      <!-- Left Sticky Navigation & Keyword Filter (Desktop) -->
-      <aside class="hidden lg:block lg:col-span-4 xl:col-span-3 sticky top-24 space-y-6 no-print">
-        <!-- Table of Contents Card -->
-        <div class="rounded-2xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder p-5 shadow-sm">
-          <h2 class="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400 dark:text-slate-500 mb-3.5">
-            Arquitetura do Ensaio
-          </h2>
-          <nav aria-label="Sumário do ensaio" class="space-y-1">
-            <a href="#introducao" data-toc="introducao" class="toc-link block px-3 py-2 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-french-crimson bg-slate-100/80 dark:bg-slate-800/50 transition">
-              Resumo Analítico Expandido
-            </a>
-            <a href="#diagrama-interativo" data-toc="diagrama-interativo" class="toc-link block px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-              Esquema: A Engrenagem Assimétrica
-            </a>
-            <div class="pt-2 pb-1 px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Eixos Estruturais
-            </div>
-            <a href="#eixo-1" data-toc="eixo-1" class="toc-link block px-3 py-2 rounded-lg text-xs leading-snug font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-              1. O Estado "Anti-Hayek" e o Sistema Bancário
-            </a>
-            <a href="#eixo-2" data-toc="eixo-2" class="toc-link block px-3 py-2 rounded-lg text-xs leading-snug font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-              2. A Assimetria Neoliberal
-            </a>
-            <a href="#eixo-3" data-toc="eixo-3" class="toc-link block px-3 py-2 rounded-lg text-xs leading-snug font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-              3. Calais como Laboratório
-            </a>
-            <a href="#eixo-4" data-toc="eixo-4" class="toc-link block px-3 py-2 rounded-lg text-xs leading-snug font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-              4. O Transbordamento Repressivo
-            </a>
-            <a href="#eixo-5" data-toc="eixo-5" class="toc-link block px-3 py-2 rounded-lg text-xs leading-snug font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-              5. O Sequestro pela Extrema Direita
-            </a>
-            <div class="pt-2 border-t border-paper-border dark:border-paper-darkBorder mt-2">
-              <a href="#palavras-chave" data-toc="palavras-chave" class="toc-link block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-                Palavras-chave
-              </a>
-              <a href="#ancoragem-teorica" data-toc="ancoragem-teorica" class="toc-link block px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/70 border-l-2 border-transparent transition">
-                Ancoragem Teórica Principal
-              </a>
-            </div>
-          </nav>
-        </div>
-
-        <!-- Bourdieu Analytical Legend Box -->
-        <div class="rounded-2xl bg-french-navy text-white p-5 shadow-sm">
-          <p class="text-[10px] uppercase tracking-[0.18em] text-blue-200 font-semibold mb-2">
-            Chave Conceitual (Bourdieu & Wacquant)
-          </p>
-          <div class="space-y-3 text-xs leading-relaxed">
-            <div class="p-2.5 rounded-xl bg-white/10 border border-white/10">
-              <span class="font-semibold text-blue-200 block mb-0.5">Mão Esquerda do Estado</span>
-              <span class="text-slate-200">Proteção social, saúde, educação pública, previdência e pacto republicano de solidariedade (em retração).</span>
-            </div>
-            <div class="p-2.5 rounded-xl bg-french-crimson/30 border border-red-400/30">
-              <span class="font-semibold text-red-200 block mb-0.5">Mão Direita do Estado</span>
-              <span class="text-slate-100">Tesouro, blindagem bancária, disciplina fiscal, polícia, tribunais e militarização fronteiriça (em hipertrofia).</span>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Main Essay Content Column -->
-      <article id="essay-container" class="lg:col-span-8 xl:col-span-9 space-y-10 text-[1.0625rem] leading-[1.82] print-full">
-
-        <!-- Introductory Synthesis Block (Verbatim Text) -->
-        <section id="introducao" class="scroll-mt-24 rounded-2xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder p-6 sm:p-9 shadow-sm">
-          <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-paper-border dark:border-paper-darkBorder">
-            <h2 class="font-serif text-xl sm:text-2xl font-bold text-french-navy dark:text-white">
-              Resumo Analítico Expandido
-            </h2>
-            <span class="text-[11px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500">
-              Tese Central
-            </span>
-          </div>
-
-          <p class="essay-text editorial-dropcap text-slate-800 dark:text-slate-200 text-justify sm:text-left">
-            Este ensaio examina a articulação estrutural entre o dirigismo financeiro estatal, as políticas de austeridade neoliberal e a militarização das fronteiras na França contemporânea. O argumento central sustenta que o Estado francês não abandonou sua tradição histórica de intervenção econômica, mas a reconfigurou sob um regime de neoliberalismo assimétrico. Enquanto mobiliza resgates bilionários, garantias soberanas e liquidez irrestrita — em uma postura diretamente oposta à ortodoxia liberal clássica de Friedrich Hayek — para blindar seus conglomerados bancários, o mesmo Estado impõe desindustrialização, flexibilização trabalhista e retração de serviços públicos às periferias geográficas e urbanas do país. Nesse cenário, a cidade portuária de Calais deixa de constituir uma anomalia fronteiriça no Canal da Mancha para consolidar-se como o paradigma geral de governança da República, substituindo a proteção social pelo aparelho penal e pavimentando a ascensão eleitoral da extrema direita.
-          </p>
+      <article>
+        <section id="resumo" class="abstract">
+          <p class="section-label">Resumo analítico expandido · Tese central</p>
+          <h2>A lógica de Calais como paradigma de governança</h2>
+          <p>Este ensaio examina a articulação estrutural entre o dirigismo financeiro estatal, as políticas de austeridade neoliberal e a militarização das fronteiras na França contemporânea. O argumento central sustenta que o Estado francês não abandonou sua tradição histórica de intervenção econômica, mas a reconfigurou sob um regime de neoliberalismo assimétrico. Enquanto mobiliza resgates bilionários, garantias soberanas e liquidez irrestrita — em uma postura diretamente oposta à ortodoxia liberal clássica de Friedrich Hayek — para blindar seus conglomerados bancários, o mesmo Estado impõe desindustrialização, flexibilização trabalhista e retração de serviços públicos às periferias geográficas e urbanas do país. Nesse cenário, a cidade portuária de Calais deixa de constituir uma anomalia fronteiriça no Canal da Mancha para consolidar-se como o paradigma geral de governança da República, substituindo a proteção social pelo aparelho penal e pavimentando a ascensão eleitoral da extrema direita.</p>
         </section>
 
-        <!-- Interactive Conceptual Diagram: A Engrenagem do Neoliberalismo Assimétrico -->
-        <section id="diagrama-interativo" class="scroll-mt-24 rounded-2xl bg-paper-card dark:bg-paper-darkCard border border-paper-border dark:border-paper-darkBorder p-6 sm:p-8 shadow-sm no-print">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-            <div>
-              <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-french-crimson dark:text-red-400 block mb-1">
-                Modelo Analítico Interativo
-              </span>
-              <h2 class="font-serif text-2xl font-bold text-french-navy dark:text-white">
-                A Engrenagem do Neoliberalismo Assimétrico
-              </h2>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">
-              Clique em cada etapa para inspecionar a atuação das duas mãos do Estado
-            </p>
-          </div>
+        <section id="eixo-1">
+          <p class="section-label">Eixo estrutural 1</p>
+          <h2>O Estado “Anti-Hayek” e a Blindagem do Sistema Bancário Francês</h2>
+          <p>Na contramão do receituário da Escola Austríaca — que defende a ordem espontânea do mercado e a aceitação das crises como purga necessária para liquidar maus investimentos —, a França mantém uma cultura de dirigismo financeiro e proteção aos seus “campeões nacionais”. Durante a crise financeira global de 2008, iniciada na Europa com o congelamento de fundos subprime pelo gigante BNP Paribas, o governo francês rejeitou a disciplina de mercado e criou a Société de Financement de l'Économie Française (SFEF). Por meio de garantias soberanas e aportes diretos de capital híbrido do Tesouro, o Estado refinanciou o setor, fortaleceu a solvência do BNP Paribas e consolidou um oligopólio bancário “grande demais para quebrar”, estabelecendo a regra de que o risco do topo financeiro é socializado.</p>
+        </section>
 
-          <!-- Interactive 5-Node Pipeline -->
-          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5 mb-6" role="tablist" aria-label="Etapas 
+        <section id="eixo-2">
+          <p class="section-label">Eixo estrutural 2</p>
+          <h2>A Assimetria Neoliberal: Socialismo para os Bancos, Austeridade para a Base</h2>
+          <p>Uma vez estabilizado o sistema financeiro e integrada a economia francesa às metas fiscais da Zona do Euro, a capacidade interventiva do Estado foi sistematicamente negada à economia real e à proteção social. Enquanto o Banco Central Europeu inundava o mercado financeiro de liquidez via taxas de juros negativas e compra de ativos, governos sucessivos (de Hollande a Macron) aplicaram reformas da previdência, cortes em hospitais e escolas públicas e precarização contratual. Esse movimento produziu uma fratura territorial profunda entre as metrópoles globalizadas e a chamada “França periférica” — cidades médias, zonas rurais e antigos polos industriais marcados pelo desemprego estrutural e pela quebra do pacto republicano de solidariedade.</p>
+        </section>
+
+        <section id="eixo-3">
+          <p class="section-label">Eixo estrutural 3</p>
+          <h2>Calais como Laboratório da Governança Contemporânea</h2>
+          <p>Antigo polo portuário, têxtil e operário devastado pela desindustrialização, Calais tornou-se também o principal gargalo para fluxos migratórios rumo ao Reino Unido. Diante da crise social local e da formação de acampamentos precários (como a antiga “Selva”), o Estado francês optou pela militarização integral do espaço: ergueu muros financiados por acordos bilaterais, instalou vigilância biométrica, promoveu desmantelamentos policiais recorrentes e criminalizou a ajuda humanitária. Confirma-se, em Calais, a mutação descrita pela sociologia crítica (Pierre Bourdieu e Loïc Wacquant): à medida que a “mão esquerda” do Estado (políticas sociais) se retrai, a “mão direita” (polícia, tribunais e aparato penal) se hipertrofia para gerir as consequências humanas da precarização.</p>
+        </section>
+
+        <section id="eixo-4">
+          <p class="section-label">Eixo estrutural 4</p>
+          <h2>O Transbordamento Repressivo para Toda a República</h2>
+          <p>A tese de que “a lógica de Calais é toda a França” evidencia-se na importação das técnicas de controle fronteiriço para o interior do território nacional. A fronteira transformou-se em um método difuso de governo aplicado a qualquer grupo considerado excedente ou contestador. Inicialmente ensaiada nas banlieues (subúrbios marcados pela segregação urbana e policiamento ostensivo), essa doutrina securitária atingiu o coração da sociedade francesa durante as revoltas contra a austeridade — como o movimento dos Coletes Amarelos e os protestos contra a reforma da previdência —, respondidos com uso inédito de armamentos menos letais, prisões preventivas em massa e a incorporação de leis antiterroristas de exceção ao direito penal comum.</p>
+        </section>
+
+        <section id="eixo-5">
+          <p class="section-label">Eixo estrutural 5</p>
+          <h2>O Sequestro Político pela Extrema Direita e o Fechamento do Ciclo</h2>
+          <p>O desfecho dessa engrenagem é a ascensão eleitoral do Reagrupamento Nacional (RN), de Marine Le Pen e Jordan Bardella. Diante do recuo da esquerda tradicional nos antigos redutos operários, a extrema direita capturou o ressentimento da França periférica deslocando o conflito da esfera econômica para a identitária. A degradação dos serviços públicos e a perda do poder de compra deixam de ser atribuídas à arquitetura financeira e à austeridade fiscal para serem culpadas na presença do imigrante, oferecendo a “preferência nacional” como extensão jurídica dos muros de Calais. Ao mesmo tempo, para tranquilizar os mercados financeiros, o RN abandonou suas antigas pautas estatizantes e aderiu à disciplina fiscal, fechando o ciclo: radicaliza-se a repressão identitária na base enquanto se mantém intacta a blindagem do capital financeiro no topo.</p>
+        </section>
+
+        <section id="palavras-chave">
+          <p class="section-label">Indexação</p>
+          <h2>Palavras-chave</h2>
+          <div class="keywords" aria-label="Palavras-chave">
+            <span>Economia política francesa</span><span>Sistema bancário</span><span>BNP Paribas</span><span>Crise de 2008</span><span>Neoliberalismo assimétrico</span><span>Estado penal</span><span>Calais</span><span>Extrema direita</span>
+          </div>
+        </section>
+
+        <section id="bibliografia" class="references">
+          <p class="section-label">Referências</p>
+          <h2>Ancoragem Teórica Principal</h2>
+          <ul>
+            <li>BOURDIEU, Pierre. <em>Contrafogos: táticas para enfrentar a invasão neoliberal</em> (1998).</li>
+            <li>GUILLUY, Christophe. <em>La France périphérique: comment on a sacrifié les classes populaires</em> (2014).</li>
+            <li>HAYEK, Friedrich A. <em>O Caminho da Servidão</em> (1944) e <em>A Desnacionalização do Dinheiro</em> (1976).</li>
+            <li>WACQUANT, Loïc. <em>Punir os pobres: a nova gestão da miséria nos Estados Unidos [e na Europa]</em> (2003).</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer>Ensaio de economia política · França contemporânea</footer>
+</body>
+</html>
